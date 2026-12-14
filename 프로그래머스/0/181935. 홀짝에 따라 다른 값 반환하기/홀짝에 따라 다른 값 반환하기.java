@@ -1,22 +1,14 @@
 class Solution {
     public int solution(int n) {
         
-        int sum = 0;
-        
+        // 홀수 k^2
+        // 짝수 2k(k+1)(2k+1)/3
         if(n % 2 == 1) {
-            
-            for(int i = n; i >= 1;) {
-                sum = sum + i;
-                i = i - 2;
-            }
+            int k = (n + 1) / 2;
+            return k * k;
         } else {
-            
-            for(int i = n; i >= 1; ) {
-                sum = sum + i * i;
-                i = i - 2;
-            }
+            int k = n / 2;
+            return 2 * k * (k+1) * (2 * k + 1) / 3;
         }
-        
-        return sum;
     }
 }
